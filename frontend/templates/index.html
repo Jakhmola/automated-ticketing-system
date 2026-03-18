@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automated Ticketing System</title>
+    <link rel="stylesheet" href="static/css/style.css?v=20250828-1">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎫 Automated Ticketing System</h1>
+            <p>AI-powered IT support with human oversight</p>
+        </header>
+        
+        <main>
+            <div class="chat-container">
+                <div id="chat-messages" class="chat-messages" aria-live="polite" aria-atomic="false">
+                    <div class="message bot-message">
+                        <div class="message-content">
+                            <strong>Bot:</strong> Welcome! I can help you with:
+                            <ul>
+                                <li>Creating tickets: "New ticket: describe your issue"</li>
+                                <li>Checking status: "Show open tickets" or "Show high severity tickets"</li>
+                                <li>Reviewing tickets: "Review TICKET-####" or "Approve TICKET-####"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <div id="input-context" class="input-context" style="display: none;">
+                        <span id="context-text"></span>
+                        <button id="cancel-context" class="cancel-btn">✕</button>
+                    </div>
+                    <div class="input-group">
+                        <textarea id="chat-input" placeholder="Type your message..." autocomplete="off" rows="1"></textarea>
+                        <button id="send-button" class="send-btn" aria-label="Send message">Send</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="stats-panel">
+                    <h3>📊 Ticket Stats</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Open:</span>
+                        <span id="open-count" class="stat-value">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Needs Review:</span>
+                        <span id="review-count" class="stat-value">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Closed:</span>
+                        <span id="closed-count" class="stat-value">-</span>
+                    </div>
+                </div>
+                
+                <div class="quick-actions">
+                    <h3>⚡ Quick Actions</h3>
+                    <button class="action-btn" onclick="quickAction('show open tickets')">Show Open Tickets</button>
+                    <button class="action-btn" onclick="quickAction('show needs-review tickets')">Show Review Queue</button>
+                    <button class="action-btn" onclick="quickAction('show high severity tickets')">High Severity Tickets</button>
+                    <button class="action-btn" onclick="showCreateTicketForm()">Create New Ticket</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Create Ticket Modal -->
+    <div id="create-ticket-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeCreateTicketModal()">&times;</span>
+            <h2>Create New Ticket</h2>
+            <form id="create-ticket-form">
+                <label for="ticket-description">Describe the issue:</label>
+                <textarea id="ticket-description" placeholder="Please provide a detailed description of the issue you're experiencing..." required></textarea>
+                <div class="form-actions">
+                    <button type="button" onclick="closeCreateTicketModal()">Cancel</button>
+                    <button type="submit">Create Ticket</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="static/js/app.js"></script>
+</body>
+</html>
